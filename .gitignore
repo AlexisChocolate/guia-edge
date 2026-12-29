@@ -1,0 +1,8 @@
+clave.h
+build/
+*.bin
+*.elf
+*.map
+*-backups/
+fp-info-cache
+*.kicad_prl

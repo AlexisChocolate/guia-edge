@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a4246">
+<title>Simulador · Puno</title>
+<style>
+:root{--bg:#f5f5ef;--ink:#143439;--teal:#096459;--dim:#52696a;--line:#dee4df;--soft:#e7f2ed;--clay:#a54225;--peach:#fff0de;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.48 system-ui,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}main{max-width:1050px;width:93%;margin:auto;padding:24px 0}
+h1,h2,h3,p,dl,dd{margin:0}h1{font:600 27px/1.05 var(--serif);letter-spacing:-.7px}h1 span{font:500 16px/1.4 system-ui;letter-spacing:0;color:var(--dim);margin-left:7px}
+h2{font:600 23px/1.2 var(--serif);letter-spacing:-.4px}h3{font-size:16px}p,small,dt,footer{color:var(--dim);font-size:14px}p{line-height:1.55}
+button,a,input{font:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:650;border:1px solid transparent;padding:10px 14px;min-height:43px;border-radius:11px;cursor:pointer;background:var(--soft);color:var(--teal);font-size:14px;line-height:1.25;touch-action:manipulation}
+button:hover:not(:disabled),a:hover{filter:brightness(.95)}button:disabled,a[aria-disabled=true]{opacity:.52;cursor:default;pointer-events:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d17238;outline-offset:2px}
+button.solid,a.solid{background:var(--teal);color:white}.stop{color:var(--clay);background:var(--peach)}
+svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.row,.brand,nav,.switch,header,footer,.actions,.label{display:flex;align-items:center;gap:12px}.row,header,footer,.label{justify-content:space-between}
+.brand svg{height:43px;width:43px}.badge{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:#075446;padding:6px 11px;border-radius:30px;font-size:13px;font-weight:650;line-height:1.35}
+.badge:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:currentColor}.warn{background:var(--peach);color:#8c3d17}
+nav{border-bottom:1px solid #d5ded8;gap:12px;margin:17px 0 20px}nav button{background:transparent;border:none;border-radius:0;color:var(--dim);border-bottom:3px solid transparent;padding:13px 15px;min-height:49px}
+nav button[aria-current=page]{color:var(--teal);border-color:var(--teal)}
+section,.stack{display:grid;gap:16px;align-content:start}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+article{border-radius:19px;background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:17px;min-width:0}
+.mode{display:flex;align-items:center;gap:16px;justify-content:space-between}.switch{padding:4px;background:#e4e9e4;border-radius:14px;gap:0}.switch button{background:transparent;color:var(--dim);min-height:37px;flex:1}
+.switch button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 2px 6px #253c3617}
+#vista{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.hero{isolation:isolate;position:relative;background:#0a4246;overflow:hidden;color:#fff;border:none;min-height:245px;gap:11px;padding:24px}
+.hero svg{position:absolute;bottom:0;right:0;width:100%;height:auto;stroke:none;z-index:-1}.hero .caption{color:#b7e2dc}
+.caption{font-size:11px;color:var(--dim);text-transform:uppercase;font-weight:750;letter-spacing:1.4px}
+.hero strong{font:500 clamp(52px,7vw,78px)/1 var(--serif);letter-spacing:-3px}.hero small{color:#cae3da;font-size:23px;margin-left:5px}
+.hero h2{margin-top:4px}.hero p{color:#e1f3ee;max-width:80%}.hero .bar{max-width:68%;background:#ffffff38}.hero .bar i{background:#ffcb88}
+.bar{height:8px;border-radius:8px;background:#e4eeea;overflow:hidden}.bar i{display:block;background:#138478;height:100%;width:0;border-radius:8px;transition:width .35s}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mini>div{display:grid;gap:4px}.mini strong,.big{font-size:27px;letter-spacing:-.9px;line-height:1.2}.mini small{font-size:13px;line-height:1.3}
+.mini>div+div{border-left:1px solid var(--line);padding-left:15px}.sub{border-top:1px solid var(--line);padding-top:15px}.tracks{display:grid;gap:9px}
+.track{justify-content:start;gap:13px;padding:11px;background:#f5f7f5;border:1px solid #e6ede9;color:var(--ink);text-align:left;min-height:64px}
+.track .code{background:white;border:1px solid var(--line);border-radius:9px;color:var(--teal);font-size:13px;width:39px;height:39px;display:grid;place-items:center}
+.track small{display:block;font-size:12px;font-weight:500;margin-top:3px}.track svg{margin-left:auto;width:19px;height:19px}
+.track[aria-pressed=true]{background:var(--soft);border-color:var(--teal)}.track[aria-pressed=true] .code{background:var(--teal);color:white}
+.readout{border-radius:12px;background:#f2f6f3;padding:14px;display:grid;gap:5px}.readout.warn{background:var(--peach)}.readout p{font-size:13px}
+.control{display:grid;gap:6px}input[type=range]{accent-color:var(--teal);width:100%;margin:0;height:32px;cursor:pointer}
+output{color:var(--teal);font-weight:700}.actions{flex-wrap:wrap;gap:8px}dl>div{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf0eb}dl>div:last-child{border:0}
+dd{text-align:right;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.fields,.cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label,.cuts label{font-size:14px;display:grid;gap:6px;align-content:end}
+input[type=number]{padding:10px;width:100%;min-width:0;font-size:16px;background:#f8faf9;border:1px solid #b4c8bf;border-radius:9px;color:var(--ink)}
+input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;vertical-align:middle;margin:0 6px 0 0}.checks{display:grid;gap:12px}
+.lang{display:grid;gap:5px;font-size:14px}.lang small{font-size:12px}#grafico{height:140px;display:flex;gap:4px;align-items:end;border-bottom:1px solid var(--line)}
+#grafico div{flex:1;max-width:54px;background:#198272;position:relative;border-radius:5px 5px 0 0}#grafico span{font-size:11px;color:var(--dim);position:absolute;top:-21px;left:50%;transform:translateX(-50%)}
+#aviso,#sinred{padding:14px;border-radius:13px;margin-bottom:16px}#nota{background:var(--ink);color:white;padding:14px 21px;max-width:92vw;font-size:14px;border-radius:13px;position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;box-shadow:0 6px 30px #0e242622}
+#nota:empty{display:none}#alertaLuz{border-radius:9px;padding:10px}#nota.fallo{background:#92391c}footer{padding:17px 0;flex-wrap:wrap;font-size:12px;gap:7px}
+@media(max-width:740px){
+ main{width:92%;padding-top:16px}#vista,.grid{grid-template-columns:100%}article{padding:17px;gap:15px;border-radius:16px}
+ .brand{gap:8px}.brand svg{width:39px;height:39px}h1{font-size:24px}h1 span{font-size:13px;display:block;margin:0}
+ .hero{padding:19px;min-height:214px}.hero h2{font-size:22px}.hero p{font-size:13px}.hero .bar{max-width:80%}
+ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:12px 0 15px}nav button{padding:9px 2px;gap:4px;font-size:13px;flex-direction:column}
+ .mode{align-items:stretch;gap:7px;flex-direction:column-reverse}.mode p{font-size:13px;text-align:center}
+ #vista,section,.stack,.grid{gap:12px}.badge{font-size:12px;padding:6px 9px}.mini{gap:8px}.mini strong{font-size:22px}.mini>div+div{padding-left:10px}
+ h2{font-size:21px}.actions>*{flex-grow:1}.track{min-height:58px;padding:9px}.row{gap:8px}#nota{bottom:12px}.mini small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0a484c" stroke="none"/><circle cx="30" cy="14" r="5" fill="#ffc37b" stroke="none"/><path d="m7 30 12-16 8 11 5-6 9 11M10 35h28M16 39h16" stroke="#e4f4ea" stroke-width="2.3"/></svg>
+ <h1>Puno <span>Guía interactiva</span></h1></div>
+ <span id="red" class="badge warn" role="status">Conectando</span>
+</header>
+<article style="background:#fdefd7;border-color:#ebd6ad;margin-top:16px;gap:11px;padding:16px">
+<div><b>Simulador sin conexión a la placa</b><p>Sin sonido ni salidas físicas. Acerca al visitante, espera 3 s y elige un idioma durante la bienvenida. Al retirarlo tienes 5 s para hacerlo volver sin repetir el saludo.</p></div>
+<div class="grid" style="align-items:center"><div class="actions"><button class="solid" id="cercano">Acercar visitante</button><button style="background:white" id="lejos">Retirar</button></div>
+<label class="control" for="simLuz"><span class="label"><small>Oscuridad</small><small>Luz intensa</small></span><input id="simLuz" type="range" min="0" max="4095" value="1375"></label></div>
+</article>
+<nav aria-label="Panel local">
+<button data-tab="vivo" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>En vivo</button>
+<button data-tab="metricas"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-6m5 6V4m5 12v-3"/></svg>Métricas</button>
+<button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 18h8m5 0h5"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="13.5" cy="18" r="2.5"/></svg>Ajustes</button>
+<button data-tab="equipo"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M10 10h4v4h-4z"/></svg>Equipo</button>
+</nav>
+<div id="sinred" class="warn" role="alert" hidden>Datos detenidos. Conéctate a Puno-S3 y mantén la conexión aunque el celular indique que no hay Internet. Reintentando…</div>
+<div id="aviso" class="warn" role="alert" hidden></div>
+<section id="vivo">
+ <div class="mode"><p id="regla">Esperando datos de la placa…</p>
+ <div class="switch" aria-label="Modo de funcionamiento">
+ <button id="auto" data-op="2" data-val="0" disabled>Automático</button><button id="manual" data-op="2" data-val="1" disabled>Manual</button>
+ </div></div>
+ <div id="vista">
+ <div class="stack">
+ <article class="hero">
+ <svg viewBox="0 0 540 244" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+ <defs><linearGradient id="cielo"><stop stop-color="#0a4246"/><stop offset="1" stop-color="#126065"/></linearGradient><linearGradient id="velo"><stop offset="0" stop-color="#0a4246"/><stop offset=".42" stop-color="#0a4246" stop-opacity=".92"/><stop offset="1" stop-color="#0a4246" stop-opacity="0"/></linearGradient></defs>
+ <path fill="url(#cielo)" d="M0 20Q320 80 540 0V244H0Z"/><circle cx="424" cy="82" r="35" fill="#ffc483"/>
+ <path fill="#6e9991" d="M180 174 326 85l56 42 36-14 76-62 46 25v110z"/>
+ <path fill="#d6e3d6" d="m464 75 30-24 29 16-21-4-7 8-11-6zM305 98l21-13 22 16-21-8-8 6-3-4z"/>
+ <path fill="#326e70" d="M197 170 351 91l75 59 48-49 31 19 35-18v95H197Z"/>
+ <path fill="#07484b" d="m255 177 116-42 35 14 68-24 66 10v62H255Z"/>
+ <path fill="#2f8582" d="M150 165h390v79H150Z"/>
+ <path stroke="#a2d1bb" d="M306 172h109m-38 7h77m-13 5h68m-136 9h40m-90 7h50m56 8h90m-142 8h48m-124 11h160" opacity=".62"/>
+ <path stroke="#f6cb87" stroke-width="3" d="M417 170h17m-23 6h32m-31 7h14m-26 7h42m-25 7h20"/>
+ <path fill="#0d3b3d" d="M463 224q37-20 77-18v38H340Z"/>
+ <path stroke="#123c39" stroke-width="3" d="m494 232-8-48m10 37 8-44m6 44 7-57m-7 52-3-25m15 23 12-47m-50 65-11-31"/>
+ <path stroke="#d49650" stroke-width="4" d="m486 186-2-9m20 2 1-8m12-6 1-10m16 14 2-8"/>
+ <path fill="url(#velo)" d="M0 0h540v244H0Z"/>
+ </svg>
+ <div class="caption">Distancia · VL53L1X</div>
+ <div><strong id="distancia">—</strong><small>cm</small></div>
+ <h2 id="presencia">Iniciando</h2>
+ <p id="detalle">Esperando la primera lectura.</p>
+ <div class="bar"><i id="progreso"></i></div>
+ </article>
+ <article class="mini">
+  <div><small>Visitas</small><strong id="visitas">—</strong></div>
+  <div><small>Brillo LED</small><strong id="brillo">—</strong></div>
+  <div><small>Volumen</small><strong id="volumen">—</strong></div>
+ </article>
+ <article>
+  <div class="row"><h2>Iluminación</h2><span class="badge" id="nivel">—</span></div>
+  <div class="label"><span id="ldr">Luz ambiental</span><b id="destino">—</b></div>
+  <div class="bar"><i id="barraLed"></i></div>
+  <small id="alertaLuz" class="warn" hidden>ADC en un extremo. Tapa y destapa la LDR. Si la lectura permanece fija, revisa el divisor o activa el brillo de respaldo en Ajustes.</small>
+  <div id="controlLuz" hidden class="control">
+   <label for="luzManual" class="label">Brillo manual <output id="mValor">0 %</output></label>
+   <input type="range" id="luzManual" min="0" max="100" value="0" disabled>
+   <div class="actions"><button id="apagar" data-op="3" data-val="0" disabled>Apagar</button><button id="encender" data-op="3" data-val="60" disabled>Fijar al 60 %</button></div>
+  </div>
+  <p id="ayudaLed">PWM en GPIO 14. El porcentaje indica la señal solicitada al MOSFET.</p>
+ </article>
+ </div>
+ <div class="stack">
+ <article>
+  <div class="row"><h2>Narraciones</h2><button class="stop" id="parar" data-op="6" disabled><svg><use href="#stop"/></svg>Detener</button></div>
+  <div class="readout" id="audioCaja"><b id="audio">Sin lectura del MP3</b><p id="audioInfo">Esperando el estado del módulo.</p></div>
+  <div class="tracks" id="pistas"></div>
+  <div class="control sub">
+   <label class="label" for="vol">Volumen del parlante <output id="vValor">—</output></label>
+   <input type="range" id="vol" min="0" max="30" value="15" disabled>
+   <small id="volReal">El valor se envía al soltar el control.</small>
+  </div>
+  <p id="consejo"></p>
+ </article>
+ <article><div class="row"><h2>Registro</h2><span class="badge" id="sdEstado">—</span></div>
+  <div class="row"><p id="hora">Hora de Puno pendiente</p><button id="sync" data-op="1" disabled>Ajustar hora</button></div>
+  <small id="resumenSd"></small>
+ </article>
+ </div>
+ </div>
+</section>
+<section id="metricas" hidden>
+ <div class="row"><h2>Desde el encendido</h2><a href="#" id="csv" class="solid" download="DEMO_PUNO.CSV" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>CSV</a></div>
+ <article class="mini">
+ <div><small>Visitas cerradas</small><strong id="fin">—</strong></div>
+ <div><small>Estancia media</small><strong id="media">—</strong></div>
+ <div><small>Tiempo con luz</small><strong id="tiempoLed">—</strong></div>
+ </article>
+ <div class="grid">
+ <article><h2>Selecciones de audio</h2><p>Órdenes automáticas y de visitantes. Las pruebas manuales se cuentan aparte.</p>
+ <div id="idiomas" class="stack"></div>
+ <small>El MP3 puede confirmar actividad o avisar del final. Comprueba el sonido escuchando el parlante.</small></article>
+ <div class="stack">
+ <article><h2>Últimas visitas</h2><p id="vacio">Las duraciones aparecerán al terminar cada visita.</p><div id="grafico" hidden></div>
+ <small>Hasta 12 visitas, en segundos y en orden de llegada. La espera de salida se descuenta de la duración.</small></article>
+ <article><h2>Archivo de métricas</h2><dl id="registro"></dl>
+ <div class="actions"><button id="muestra" data-op="10" disabled>Registrar muestra</button><button id="montar" data-op="11" disabled>Reconectar SD</button></div>
+ <p>El CSV de práctica solo contiene eventos simulados de esta página.</p></article>
+ </div>
+ </div>
+</section>
+<section id="ajustes" hidden>
+ <h2>Ajustes de esta sesión</h2>
+ <p>Los cambios se aplican en la placa y se restablecen al reiniciar. El cambio de modo cierra la visita actual y detiene el audio.</p>
+ <form class="stack" id="form">
+ <div class="grid">
+  <article>
+   <h2>Detección y tiempos</h2><div class="fields" id="tiempos"></div>
+   <small>La distancia se cuenta desde el frente del sensor. Durante la espera de salida se conserva la luz. La vuelta del visitante en ese tiempo mantiene la misma visita.</small>
+   <p>El primer botón interrumpe la bienvenida. Si pulsas de nuevo el mismo idioma, la pista se detiene. Una pulsación más la inicia desde el comienzo.</p>
+  </article>
+  <article>
+   <div class="row"><h2>Brillo automático</h2><span class="badge" id="adcLive">—</span></div>
+   <div class="fields" id="niveles"></div>
+   <h3 class="sub">Umbrales del sensor de luz</h3>
+   <div class="cuts" id="cortes"></div>
+   <small>Usa cuatro valores ADC ascendentes con al menos 100 unidades de diferencia. Al aumentar la luz debe bajar el brillo. Si al tapar el sensor el ADC sube, activa la inversión.</small>
+   <div class="checks">
+   <label><input id="c14" type="checkbox">Invertir lectura <small>(4095 − ADC)</small></label>
+   <label><input id="c15" type="checkbox">Usar 60 % fijo durante la visita</label>
+   </div>
+  </article>
+ </div>
+ <div class="actions"><button class="solid" id="aplicar" type="submit" disabled>Aplicar ajustes</button><button id="recargar" type="button" disabled>Recuperar valores de la placa</button></div>
+ </form>
+</section>
+<section id="equipo" hidden>
+ <h2>Estado de los módulos</h2>
+ <div class="grid">
+  <div class="stack">
+  <article><div class="row"><h2>VL53L1X</h2><span class="badge" id="tofEstado">—</span></div><dl id="laser"></dl>
+  <p id="sensorConsejo"></p><div class="actions"><button id="reiniciar" data-op="8" disabled>Reiniciar sensor</button></div></article>
+  <article><h2>Botones físicos</h2><dl id="botones"></dl><small>Se cuentan las pulsaciones aunque el audio esté bloqueado. Cada botón conecta su GPIO a GND.</small></article>
+  </div>
+  <div class="stack">
+  <article><h2>MP3-TF-16P</h2><dl id="uart"></dl>
+  <div class="actions"><button id="consultar" data-op="7" disabled>Consultar MP3</button></div>
+  <p>Usa la tarjeta del reproductor para los cuatro MP3 y la del HW-125 para las métricas. La consulta no reinicia el reproductor.</p></article>
+  <article><h2>ESP32-S3</h2><dl id="esp"></dl>
+  <p>El programa detecta el motivo del último reinicio. El voltaje y la corriente se verifican con instrumentos externos.</p></article>
+  </div>
+ </div>
+</section>
+<footer><span>Vista de práctica · V4</span><span id="arranque">Panel local sin Internet</span></footer>
+</main>
+<div id="nota" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const id=s=>document.getElementById(s), all=s=>Array.from(document.querySelectorAll(s));
+const txt=(s,v)=>{const n=id(s);if(n.textContent!==String(v))n.textContent=v};
+const nombres=['Español','Inglés','Quechua','Bienvenida'], codigos=['ES','EN','QU','04'];
+const amb=['Muy oscuro','Oscuro','Intermedio','Iluminado','Muy iluminado'];
+const pc=n=>n+' %', seg=n=>String(Math.round(n)/1000).replace('.',',')+' s';
+const dur=n=>n<60?n+' s':n<3600?Math.floor(n/60)+' min '+n%60+' s':Math.floor(n/3600)+' h '+Math.floor(n%3600/60)+' m';
+const hace=n=>n<0?'Sin respuesta':n===0?'Ahora':'Hace '+dur(n);
+const valor=n=>n<0?'—':n;
+const lima=t=>t?new Date((t-18000)*1000).toISOString().slice(0,19).replace('T',' · '):'Sin sincronizar';
+const estado=(s,v,advertir=false)=>{txt(s,v);id(s).classList.toggle('warn',!!advertir)};
+const barra=(s,n)=>{id(s).style.width=Math.min(100,Math.max(0,n))+'%'};
+const elegir=(s,x)=>id(s).setAttribute('aria-pressed',String(!!x));
+let datos=null,enLinea=false,ocupada=false,leyendo=false,relojIntentado='',temporizador,tNota,fallas=0,editado=false,configCargada='',revisar=false;
+const cambios=new Set();
+let versionLlamada=0;
+const avisar=(s,error=false)=>{clearTimeout(tNota);txt('nota',s);id('nota').classList.toggle('fallo',error);tNota=setTimeout(()=>txt('nota',''),error?5800:2600)};
+const detalle=(s,pares)=>{
+ const lista=id(s);
+ if(lista.children.length!==pares.length){
+  lista.replaceChildren();
+  pares.forEach(([k])=>{const f=document.createElement('div'),dt=document.createElement('dt');dt.textContent=k;f.append(dt,document.createElement('dd'));lista.append(f)});
+ }
+ pares.forEach(([k,v],i)=>{const e=lista.children[i].lastChild;if(e.textContent!==String(v))e.textContent=v});
+};
+const habilitar=(s,b)=>{id(s).disabled=!(enLinea&&!ocupada&&b)};
+const botones=()=>{
+ const d=datos||{};
+ ['auto','manual','sync','aplicar','recargar','reiniciar'].forEach(s=>habilitar(s,!!datos));
+ ['parar','vol'].forEach(s=>habilitar(s,!d.brown));
+ ['luzManual','encender','apagar'].forEach(s=>habilitar(s,d.manual&&d.pwm&&!d.brown));
+ for(let i=1;i<=4;i++)habilitar('p'+i,d.permiso&&(i!==4||d.manual));
+ habilitar('consultar',!d.ocupado&&!d.brown);
+ habilitar('muestra',d.servSD&&d.cola<48);habilitar('montar',d.servSD);
+ const listo=!!(enLinea&&d.sd&&d.filas&&!ocupada);
+ id('csv').setAttribute('aria-disabled',String(!listo));id('csv').tabIndex=listo?0:-1;
+};
+const campos=[
+ ['Distancia máxima (cm)',10,400],['Confirmar presencia (ms)',500,30000],['Esperar salida (ms)',500,120000],['Pausa al cambiar (ms)',300,5000],['Transición de luz (ms)',100,10000],
+ ...amb.map(s=>[s+' (%)',1,100]),...[1,2,3,4].map(n=>['Umbral '+n,50,4045])];
+campos.forEach(([s,min,max],i)=>{
+ const e=document.createElement('label'),input=document.createElement('input');
+ input.type='number';input.required=true;input.id='c'+i;input.min=min;input.max=max;input.step=1;input.inputMode='numeric';
+ e.textContent=s;e.append(input);id(i<5?'tiempos':i<10?'niveles':'cortes').append(e);
+});
+nombres.forEach((s,i)=>{
+ const num=i+1;
+ const boton=document.createElement('button');boton.className='track';boton.id='p'+num;boton.disabled=true;
+ boton.dataset.op='5';boton.dataset.val=num;
+ boton.innerHTML='<span class="code">'+codigos[i]+'</span><span>'+s+'<small>/mp3/000'+num+'.mp3</small></span><svg aria-hidden="true"><use id="u'+num+'" href="#play"/></svg>';
+ id('pistas').append(boton);
+ const fila=document.createElement('div');fila.className='lang';
+ fila.innerHTML='<div class="label"><b>'+s+'</b><span id="ped'+i+'"></span></div><div class="bar"><i id="barra'+i+'"></i></div><small id="con'+i+'"></small>';
+ id('idiomas').append(fila);
+});
+const cargar=d=>{d.cfg.forEach((x,i)=>{if(i<14)id('c'+i).value=x;else id('c'+i).checked=!!x});editado=false;configCargada=d.cfg.join(',')};
+const mostrarAudio=d=>{
+ const nom=d.pista?nombres[d.pista-1]+' · ':'';
+ const eventos=['En espera','Preparando pista','Orden enviada','Parada solicitada','Pista finalizada','Tarjeta retirada','Error MP3 '+d.error,'Detención informada'];
+ let estadoAudio=eventos[d.evento]||'Sin estado';
+ let info=d.permiso?'Selecciona una pista.':'Los idiomas se habilitan al confirmar la visita.';
+ if(d.mp3===1){estadoAudio='El MP3 informa reproducción';info='Último informe '+hace(d.edadMP3).toLowerCase()+'. Escucha el parlante para verificar el sonido.'}
+ else if(d.mp3===2){estadoAudio='El MP3 informa pausa';info='Pulsa Detener para cancelar la pista.'}
+ else if(d.pista&&d.sinEstado)info='Sin confirmación del módulo. Si ya terminó y no responde al mismo botón, pulsa Detener y vuelve a elegir.';
+ else if(d.pista&&d.mp3===0)info='El último informe del módulo indica que está detenido.';
+ else if(d.pista)info=d.evento===1?'Aplicando el volumen y la pausa de cambio.':'Esperando respuesta del módulo.';
+ if(d.error>=0||d.evento===5)info='Revisa la tarjeta y los nombres dentro de /mp3 con el equipo apagado.';
+ if(d.brown){estadoAudio='Salida bloqueada';info='Revisa la alimentación antes de reiniciar.'}
+ txt('audio',nom+estadoAudio);txt('audioInfo',info);
+ id('audioCaja').classList.toggle('warn',!!(d.sinEstado||d.error>=0||d.evento===5||d.brown));
+ for(let i=1;i<=4;i++){elegir('p'+i,i===d.pista);id('u'+i).setAttribute('href',i===d.pista?'#stop':'#play')}
+ if(!cambios.has('vol')){id('vol').value=d.vol;txt('vValor',d.vol+' / 30')}
+ txt('volReal',d.leido>=0?'Último volumen informado por el módulo · '+d.leido+'/30':'El módulo aún no confirma el volumen.');
+ txt('consejo',d.manual?'El modo manual admite las cuatro pistas sin presencia.':d.fallo?'Respaldo activo por fallo del sensor. Los tres idiomas funcionan sin presencia.':'Pulsar el mismo idioma detiene la pista. Otro idioma interrumpe el audio y comienza tras '+seg(d.cfg[3])+'. La bienvenida es automática.');
+};
+let historiaAnterior='';
+const mostrarMetricas=d=>{
+ txt('fin',d.fin);txt('media',d.fin?dur(d.media):'—');txt('tiempoLed',dur(d.ledSeg));
+ const max=Math.max(1,...d.pedidos);
+ nombres.forEach((s,i)=>{
+  txt('ped'+i,d.pedidos[i]+(d.pedidos[i]===1?' orden':' órdenes'));barra('barra'+i,d.pedidos[i]*100/max);
+  txt('con'+i,'Confirmadas por el módulo · '+d.confirmados[i]+'   /   Manuales · '+d.pruebas[i]);
+ });
+ if(historiaAnterior!==d.hist.join(',')){
+  historiaAnterior=d.hist.join(',');id('grafico').replaceChildren();
+  id('vacio').hidden=!!d.hist.length;id('grafico').hidden=!d.hist.length;
+  const limite=Math.max(1,...d.hist);
+  d.hist.forEach((x,i)=>{
+   const b=document.createElement('div'),t=document.createElement('span');
+   b.style.height=(2+x/limite*78)+'%';b.title='Visita '+(d.fin-d.hist.length+i+1)+' · '+x+' s';
+   t.textContent=x<1000?x:Math.round(x/60)+'m';b.setAttribute('aria-label',b.title);b.append(t);id('grafico').append(b);
+  });
+ }
+ detalle('registro',[['HW-125',d.sd?'Montado':d.servSD?'Sin tarjeta accesible':'Inactivo'],['Filas de esta sesión',d.filas],['En cola',d.cola+' / 48'],['Descartadas',d.perdidas],['Fallos de tarjeta',d.fallosSD],['Reloj de Puno',lima(d.epoch)]]);
+};
+const mostrarEquipo=d=>{
+ estado('tofEstado',d.fallo?'Fallo':d.i2c===0?'I²C activo':'Reintentando',d.fallo||d.i2c!==0);
+ detalle('laser',[['SDA / SCL','GPIO 8 / 9'],['Dirección','0x29'],['Lectura',d.tof],['I²C / rango',valor(d.i2c)+' / '+valor(d.codigo)],['Muestras',d.muestras],['Última muestra',hace(d.edad)],['Intentos de inicio',d.intentos]]);
+ txt('sensorConsejo',d.fallo?'Reintento automático cada 4 s. Con el equipo apagado, revisa 3,3 V, GND, SDA y SCL.':'El sensor mide distancia. Un objeto fijo dentro del umbral también puede iniciar una visita.');
+ detalle('botones',d.b.map((x,i)=>[nombres[i]+' · GPIO '+(4+i),(x?'Pulsado':'Libre')+' · '+d.n[i]]));
+ detalle('uart',[['RX / TX del ESP','GPIO 16 / 17'],['Última respuesta',hace(d.uart)],['Estado informado',d.mp3<0?'Sin confirmar':['Detenido','En reproducción','En pausa'][d.mp3]],['Pistas detectadas',valor(d.archivos)],['Error de audio',valor(d.error)],['Error de consulta',valor(d.errQ)],['Consulta',d.ocupado?'En curso':'Disponible']]);
+ detalle('esp',[['Arranque',d.boot],['Tiempo activo',dur(d.s)],['Clientes Wi-Fi',d.clientes],['LDR · GPIO 1 / 7',valor(d.adc)+' ADC'],['PWM · GPIO 14',d.pwm?pc(d.led)+' · 500 Hz':'Desactivado'],['Último reinicio',d.brown?'Caída de tensión':'Sin aviso de baja tensión']]);
+};
+const dibujar=d=>{
+ const cambia=datos&&datos.boot!==d.boot;
+ if(cambia){editado=false;cambios.clear();avisar('Se reinició la placa. Se restauraron sus valores iniciales.')}
+ datos=d;enLinea=true;fallas=0;estado('red','Simulación');id('sinred').hidden=true;
+ const alertas=[];
+ if(d.brown)alertas.push('Reinicio por baja tensión. Luz, reproducción y registro bloqueados. Apaga y revisa la fuente y las conexiones.');
+ else if(!d.pwm)alertas.push('PWM inactivo. Comprueba el GPIO 14 y el soporte LEDC.');
+ if(d.fallo)alertas.push('Sin mediciones del VL53L1X. Siguen disponibles los tres botones. Reintento automático.');
+ if(d.perdidas)alertas.push('Hay '+d.perdidas+' registros descartados. Revisa el HW-125.');
+ id('aviso').hidden=!alertas.length;txt('aviso',alertas.join(' '));
+ elegir('manual',d.manual);elegir('auto',!d.manual);
+ const c=d.cfg;
+ txt('regla',d.manual?'Prueba libre de audio y luz · sin contar visitas':'Hasta '+c[0]+' cm · entrada '+seg(c[1])+' · salida '+seg(c[2]));
+ txt('distancia',d.mm>0?String(d.mm/10).replace('.',','):'—');
+ const fase=['En espera','Confirmando presencia','Visita activa','Esperando el regreso'];
+ const info=[d.mm>0?'Fuera de la zona de activación.':d.tof,seg(Math.floor(d.avance/100)*100)+' de '+seg(c[1]),'Permanencia · '+dur(d.dur),'Cierre en '+seg(Math.max(0,Math.ceil((c[2]-d.avance)/100)*100))];
+ txt('presencia',d.manual?'Control manual':d.fallo?'Sensor sin datos':fase[d.fase]);
+ txt('detalle',d.manual?'Detección automática en pausa.':d.fallo?d.tof:info[d.fase]);
+ barra('progreso',d.manual||d.fallo?0:[0,d.avance*100/c[1],100,100-d.avance*100/c[2]][d.fase]);
+ txt('visitas',d.visitas);txt('brillo',pc(d.led));txt('volumen',d.vol+'/30');
+ estado('nivel',d.luz<0?'Sin lectura':amb[d.nivel],d.luz<0);
+ txt('ldr','ADC filtrado · '+valor(d.luz));txt('destino','Objetivo '+pc(d.objetivo));
+ barra('barraLed',d.led);id('controlLuz').hidden=!d.manual;
+ if(!cambios.has('luzManual')){id('luzManual').value=d.ledManual;txt('mValor',pc(d.ledManual))}
+ txt('ayudaLed',(d.manual?'Control por el panel. ':d.reserva?'Brillo de respaldo al 60 %. ':'Transición de '+seg(c[4])+'. ')+'El porcentaje indica la señal PWM solicitada al MOSFET.');
+ id('alertaLuz').hidden=d.adc!==0&&d.adc!==4095;txt('adcLive','ADC '+valor(d.luz));txt('hora',d.epoch?lima(d.epoch):'Hora pendiente');
+ estado('sdEstado',d.sd?'SD activa':d.servSD?'SD pendiente':'SD inactiva',!d.sd);
+ txt('resumenSd',d.filas+' filas guardadas · '+d.cola+' en cola · '+d.perdidas+' descartadas');
+ txt('arranque','Sesión '+d.boot+' · '+dur(d.s));
+ if(!editado&&configCargada!==d.cfg.join(','))cargar(d);
+ mostrarAudio(d);mostrarMetricas(d);mostrarEquipo(d);botones();
+};
+const desconectar=()=>{
+ enLinea=false;estado('red','Sin conexión',true);id('sinred').hidden=false;
+ txt('distancia','—');txt('presencia','Datos detenidos');txt('detalle','Esperando conexión.');barra('progreso',0);
+ txt('audio','Sin datos recientes');txt('audioInfo','Comprueba la red Puno-S3.');
+ txt('hora','Sin datos recientes');txt('regla','Valores anteriores sin actualizar');
+ botones();
+};
+// Espacio de práctica local. Los datos de esta página son simulados.
+const sim={"v": 4, "boot": "DEMO", "s": 3, "epoch": 0, "manual": 0, "brown": 0, "red": 1, "clientes": 1, "fase": 0, "avance": 0, "dur": 0, "permiso": 0, "mm": 1450, "tof": "Lectura válida", "fallo": 0, "i2c": 0, "codigo": 0, "muestras": 1, "intentos": 1, "edad": 0, "adc": 777, "luz": 777, "nivel": 0, "reserva": 0, "led": 0, "objetivo": 0, "pwm": 1, "ledManual": 0, "ledSeg": 0, "vol": 15, "leido": 15, "pista": 0, "evento": 0, "mp3": 0, "edadMP3": -1, "sinEstado": 0, "error": -1, "errQ": -1, "archivos": 4, "uart": 0, "ocupado": 0, "sd": 1, "servSD": 1, "filas": 2, "cola": 0, "perdidas": 0, "fallosSD": 0, "visitas": 0, "fin": 0, "media": 0, "cfg": [100, 3000, 5000, 500, 1500, 100, 80, 60, 40, 20, 820, 1640, 2460, 3280, 0, 0], "b": [0, 0, 0], "n": [0, 0, 0], "pedidos": [0, 0, 0, 0], "confirmados": [0, 0, 0, 0], "pruebas": [0, 0, 0, 0], "hist": []};
+const t0=performance.now();
+let cerca=false,inicioFase=0,inicioVisita=0,acumulado=0,ordenEn=0,finEn=0;
+let tRampa=0,brilloInicial=0,ultima=0,totalLuz=0,clock=0;
+const filasDemo=['ms,evento,pista,visita,mm,brillo_pct'];
+const ahora=()=>Math.round(performance.now()-t0);
+const anotar=evento=>{
+ filasDemo.push([ahora(),evento,sim.pista,sim.visitas,sim.mm,sim.led].join(','));
+ sim.filas=filasDemo.length-1;
+};
+const detener=()=>{if(sim.pista)anotar('PARADA');sim.pista=0;sim.mp3=0;sim.evento=3;ordenEn=finEn=0};
+const elegirAudio=n=>{
+ const anterior=sim.pista;
+ if(anterior)detener();
+ if(anterior===n)return;
+ sim.pista=n;sim.evento=1;sim.mp3=-1;
+ ordenEn=ahora()+(anterior?sim.cfg[3]:150);finEn=ordenEn+(n===4?7200:19000);
+};
+const terminar=()=>{
+ if(sim.fase>=2){
+  if(sim.fase===2)acumulado+=ahora()-inicioVisita;
+  const s=Math.floor(acumulado/1000);
+  sim.hist.push(s);if(sim.hist.length>12)sim.hist.shift();
+  sim.media=Math.round((sim.media*sim.fin+s)/(sim.fin+1));sim.fin++;
+  anotar('FIN_VISITA');
+ }
+ sim.fase=0;sim.dur=0;acumulado=0;
+};
+const actualizarSim=()=>{
+ const t=ahora(),c=sim.cfg;
+ sim.s=Math.floor(t/1000);sim.epoch=clock?Math.floor(clock+t/1000):0;sim.muestras=Math.floor(t/150)+1;
+ if(sim.led>0)totalLuz+=t-ultima;
+ ultima=t;sim.ledSeg=Math.floor(totalLuz/1000);
+ sim.mm=cerca?Math.min(740,c[0]*10):Math.max(1600,c[0]*10+100);
+ sim.adc=sim.luz=Number(id('simLuz').value);
+ const a=c[14]?4095-sim.luz:sim.luz;
+ sim.nivel=c.slice(10,14).filter(x=>x<=a).length;sim.reserva=c[15];
+ if(!sim.manual){
+  if(sim.fase===3&&t-inicioFase>=c[2])terminar();
+  if(!sim.fase&&cerca){sim.fase=1;inicioFase=t}
+  if(sim.fase===1){
+   if(!cerca)sim.fase=0;
+   else if(t-inicioFase>=c[1]){
+    sim.fase=2;sim.visitas++;inicioVisita=t;anotar('INICIO_VISITA');elegirAudio(4);
+   }
+  }else if(sim.fase===2&&!cerca){
+   sim.fase=3;inicioFase=t;acumulado+=t-inicioVisita;detener();anotar('AUSENCIA');
+  }else if(sim.fase===3&&cerca){sim.fase=2;inicioVisita=t;anotar('REGRESO')}
+  sim.avance=t-inicioFase;
+  sim.dur=Math.floor((acumulado+(sim.fase===2?t-inicioVisita:0))/1000);
+ }
+ sim.permiso=Number(sim.manual||sim.fase===2);
+ const meta=sim.manual?sim.ledManual:sim.fase===2?(sim.reserva?60:c[5+sim.nivel]):sim.fase===3?sim.objetivo:0;
+ if(meta!==sim.objetivo){brilloInicial=sim.led;tRampa=t;sim.objetivo=meta}
+ sim.led=Math.round(brilloInicial+(sim.objetivo-brilloInicial)*Math.min(1,(t-tRampa)/c[4]));
+ if(sim.pista&&sim.evento===1&&t>=ordenEn){
+  sim.evento=2;sim.mp3=1;sim.edadMP3=0;sim.uart=0;
+  if(sim.manual)sim.pruebas[sim.pista-1]++;
+  else {sim.pedidos[sim.pista-1]++;sim.confirmados[sim.pista-1]++}
+  anotar('ORDEN_SIMULADA');
+ }
+ if(sim.pista&&t>=finEn){anotar('FIN_AUDIO');sim.evento=4;sim.mp3=0;sim.pista=0}
+};
+const llamar=async p=>{
+ actualizarSim();
+ if(!p)return JSON.parse(JSON.stringify(sim));
+ const v=Number(p.valor);
+ switch(Number(p.op)){
+  case 1:clock=v-ahora()/1000;break;
+  case 2:if(sim.manual!==v){detener();terminar();sim.manual=v;sim.ledManual=0;}break;
+  case 3:sim.ledManual=v;break;
+  case 4:sim.vol=sim.leido=v;break;
+  case 5:if(sim.permiso)elegirAudio(v);break;
+  case 6:detener();break;
+  case 7:sim.uart=0;break;
+  case 8:sim.intentos++;break;
+  case 9:sim.cfg=sim.cfg.map((x,i)=>Number(p['c'+i]));if(sim.fase===1)sim.fase=0;break;
+  case 10:anotar('MUESTRA');break;
+  case 11:sim.sd=1;break;
+ }
+ actualizarSim();
+ return 'Simulación actualizada.';
+};
+id('cercano').addEventListener('click',()=>{cerca=true;actualizarSim();programar(5)});
+id('lejos').addEventListener('click',()=>{cerca=false;actualizarSim();programar(5)});
+id('simLuz').addEventListener('input',()=>{actualizarSim();programar(10)});
+let enlace='';
+id('csv').addEventListener('click',()=>{
+ if(enlace)URL.revokeObjectURL(enlace);
+ enlace=URL.createObjectURL(new Blob([filasDemo.join('\r\n')+'\r\n'],{type:'text/csv'}));id('csv').href=enlace;
+});
+anotar('SIMULACION');
+setInterval(actualizarSim,50);
+const programar=t=>{clearTimeout(temporizador);temporizador=setTimeout(refrescar,t)};
+const enviar=async (op,valor,ajustes)=>{
+ if(!enLinea||ocupada)return;
+ ocupada=true;versionLlamada++;botones();clearTimeout(temporizador);
+ const params=Object.assign({op},ajustes||{});
+ if(op===1)valor=Math.floor(Date.now()/1000);
+ if(valor!==undefined)params.valor=valor;
+ try{
+  const r=await llamar(params);
+  if(op===9){editado=false;configCargada=''}
+  avisar(r);
+ }catch(e){
+  avisar(e.http?e.message:'Sin confirmación. Verifica el estado antes de repetir la orden.',true);
+  if(!e.http)desconectar();
+ }finally{
+  if(op===3)cambios.delete('luzManual');
+  if(op===4)cambios.delete('vol');
+  ocupada=false;botones();programar(100);
+ }
+};
+const refrescar=async()=>{
+ if(ocupada||leyendo){revisar=true;return}
+ leyendo=true;revisar=false;const version=versionLlamada;
+ let sync=false;
+ try{
+  const d=await llamar();
+  if(d.v!==4||!Array.isArray(d.cfg)||d.cfg.length!==16)throw Error('Versión');
+  if(!ocupada&&version===versionLlamada){
+   dibujar(d);
+   if(!d.epoch&&relojIntentado!==d.boot){relojIntentado=d.boot;sync=true}
+  }
+ }catch(e){if(++fallas>=2||!datos)desconectar();else estado('red','Reconectando',true)}
+ finally{
+  leyendo=false;
+  if(sync&&!ocupada)await enviar(1);
+  else if(!ocupada)programar((revisar||version!==versionLlamada)?100:document.hidden?3500:enLinea?650:1600);
+ }
+};
+all('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ all('[data-tab]').forEach(k=>{const activo=k===b;id(k.dataset.tab).hidden=!activo;k.setAttribute('aria-current',activo?'page':'false')});
+}));
+all('[data-op]').forEach(b=>b.addEventListener('click',()=>enviar(Number(b.dataset.op),b.dataset.val)));
+for(const s of ['vol','luzManual']){
+ const el=id(s);
+ el.addEventListener('input',()=>{cambios.add(s);txt(s==='vol'?'vValor':'mValor',s==='vol'?el.value+' / 30':pc(el.value))});
+ el.addEventListener('change',()=>{if(!ocupada&&enLinea)enviar(s==='vol'?4:3,el.value);else cambios.delete(s)});
+ el.addEventListener('pointercancel',()=>cambios.delete(s));
+}
+id('csv').addEventListener('click',e=>{if(id('csv').getAttribute('aria-disabled')==='true')e.preventDefault()});
+id('form').addEventListener('input',()=>editado=true);
+id('recargar').addEventListener('click',()=>{if(datos)cargar(datos)});
+id('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const p={};
+ for(let i=0;i<16;i++){
+  const v=i<14?Number(id('c'+i).value):Number(id('c'+i).checked);
+  if(i>5&&i<10&&v>p['c'+(i-1)])return avisar('Ordena los brillos de mayor a menor.',true);
+  if(i>10&&i<14&&v-p['c'+(i-1)]<100)return avisar('Separa los umbrales al menos 100 unidades y ordénalos de menor a mayor.',true);
+  p['c'+i]=v;
+ }
+ enviar(9,undefined,p);
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)programar(1)});
+window.addEventListener('pageshow',()=>programar(1));
+refrescar();
+</script>
+</body>
+</html>
