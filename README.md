@@ -1,6 +1,6 @@
 # Guía Edge
 
-**Módulo IoT para museos.** Cuando alguien se detiene frente a una pieza, enciende la luz, saluda y cuenta su historia en español o inglés. Funciona sin internet.
+**Módulo IoT para museos.** Cuando alguien se detiene frente a una pieza, enciende la luz, saluda y cuenta su historia en español o inglés. Funciona sin internet. Es un proyecto propio: la idea, el diseño y el armado son del equipo.
 
 <p align="center"><img src="docs/img/prototipo.jpg" width="330" alt="Prototipo: sensor y tira LED en el mástil, botones ES, EN y OFF al frente"></p>
 
@@ -10,6 +10,12 @@
 | **Código de la placa** | [firmware/PunoS3_V4](firmware/PunoS3_V4) |
 | **Circuito en KiCad** | [hardware](hardware) |
 | **Demostración del panel** | [simulador](simulador) |
+
+## Para qué sirve
+
+Acompaña a quien visita un museo sin guía: la pieza se ilumina y se explica sola cuando alguien se detiene a mirarla.
+
+![Una visita en cuatro momentos](docs/img/uso.png)
 
 ## Cómo funciona
 
@@ -24,7 +30,7 @@ El encargado ve todo desde el celular y puede controlar la luz y el audio.
 
 ## Arquitectura
 
-![Arquitectura por capas](docs/img/arquitectura.png)
+![Arquitectura sobre el prototipo](docs/img/arquitectura.png)
 
 ## Circuito
 
@@ -42,6 +48,18 @@ El encargado ve todo desde el celular y puede controlar la luz y el audio.
 ## Componentes
 
 ![Componentes y precios](docs/img/componentes.png)
+
+## Ficha técnica
+
+| Dato | Valor |
+|---|---|
+| Detección | 1 m o menos durante 3 s, ajustable |
+| Idiomas | Español e inglés, con un botón cada uno |
+| Luz | Tira LED de 12 V, de 20 a 100 % |
+| Audio | MP3 en microSD, parlante de 4 Ω y 3 W |
+| Conexión | Wi-Fi propio con clave, hasta 3 equipos |
+| Registro | Archivo CSV, 16 datos por fila |
+| Energía | Adaptador de 12 V y 2 A |
 
 ## Instalación
 
@@ -64,7 +82,7 @@ El encargado ve todo desde el celular y puede controlar la luz y el audio.
 
 ## Equipo
 
-Anderson Alexis Condori Castillo · Crisberth Aparicio Juli Yana · Joel Edwars Mallea Bustinza · Yeferson Miranda Josec · Alex Daniel Quispe Tapia
+Alex Daniel Quispe Tapia · Anderson Alexis Condori Castillo · Crisberth Aparicio Juli Yana · Joel Edwars Mallea Bustinza · Yeferson Miranda Josec
 
 Curso Internet de las Cosas · Docente: Pablo Cesar Tapia Catacora
 Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional del Altiplano, Puno, 2026
