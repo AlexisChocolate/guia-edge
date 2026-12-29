@@ -4,8 +4,9 @@
 
 <p align="center"><img src="docs/img/prototipo.jpg" width="330" alt="Prototipo: sensor y tira LED en el mástil, botones ES, EN y OFF al frente"></p>
 
-| | |
+| Qué buscas | Dónde está |
 |---|---|
+| **Informe final** | [docs/Informe_Final_Guia_Edge.pdf](docs/Informe_Final_Guia_Edge.pdf) |
 | **Código de la placa** | [firmware/PunoS3_V4](firmware/PunoS3_V4) |
 | **Circuito en KiCad** | [hardware](hardware) |
 | **Demostración del panel** | [simulador](simulador) |
