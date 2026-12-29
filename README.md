@@ -2,7 +2,8 @@
 
 **Módulo IoT para museos.** Cuando alguien se detiene frente a una pieza, enciende la luz, saluda y cuenta su historia en español o inglés. Funciona sin internet. Es un proyecto propio: la idea, el diseño y el armado son del equipo.
 
-<p align="center"><img src="docs/img/prototipo.jpg" width="330" alt="Prototipo: sensor y tira LED en el mástil, botones ES, EN y OFF al frente"></p>
+<p align="center"><img src="docs/img/prototipo.jpg" width="330" alt="Prototipo con una vasija 3D superpuesta como ejemplo sobre la base"></p>
+<p align="center"><sub>La pieza puede ir al lado del módulo o sobre su base. La vasija es un ejemplo en 3D superpuesto a la foto.</sub></p>
 
 | Qué buscas | Dónde está |
 |---|---|
@@ -53,6 +54,7 @@ El encargado ve todo desde el celular y puede controlar la luz y el audio.
 
 | Dato | Valor |
 |---|---|
+| Pieza | Al lado del módulo o sobre su base |
 | Detección | 1 m o menos durante 3 s, ajustable |
 | Idiomas | Español e inglés, con un botón cada uno |
 | Luz | Tira LED de 12 V, de 20 a 100 % |
@@ -84,5 +86,5 @@ El encargado ve todo desde el celular y puede controlar la luz y el audio.
 
 Alex Daniel Quispe Tapia · Anderson Alexis Condori Castillo · Crisberth Aparicio Juli Yana · Joel Edwars Mallea Bustinza · Yeferson Miranda Josec
 
-Curso Internet de las Cosas · Docente: Pablo Cesar Tapia Catacora
+Curso Internet de las Cosas · Docente: Ing. Pablo Cesar Tapia Catacora
 Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional del Altiplano, Puno, 2026
